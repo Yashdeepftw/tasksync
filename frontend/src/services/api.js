@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5001/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || (typeof window !== 'undefined' && window.location.origin === 'http://localhost:5173' ? 'http://localhost:5001/api' : '/api'),
 });
 
 api.interceptors.request.use(

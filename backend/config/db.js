@@ -7,6 +7,9 @@ const connectDB = async () => {
     return;
   }
 
+  const host = process.env.MONGO_URI ? process.env.MONGO_URI.split('@')[1] : 'undefined';
+  console.log(`Attempting database connection to host: ${host}`);
+
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI);
     isConnected = true;
